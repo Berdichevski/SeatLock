@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: seatlock
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - postgres.yaml
+  - migration-job.yaml
+  - api.yaml
+  - frontend.yaml
+  - worker.yaml
+  - monitoring.yaml
+  - ingress.yaml
+images:
+  - name: ghcr.io/your-org/seatlock
+    newName: ghcr.io/your-org/seatlock
+    newTag: 1.1.0
+  - name: ghcr.io/your-org/seatlock-web
+    newName: ghcr.io/your-org/seatlock-web
+    newTag: 1.2.0
